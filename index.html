@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Declan Rose</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f2f5;
+      --card: #ffffff;
+      --border: #e4e6ea;
+      --text: #1c1e21;
+      --secondary: #65676b;
+      --tertiary: #8a8d91;
+      --blue: #0866ff;
+      --blue-light: #e7f0ff;
+      --ig-grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      --green: #31a24c;
+      --green-light: #e6f4ea;
+      --yellow: #f7b928;
+      --yellow-light: #fff8e6;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-hover: 0 4px 20px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.06);
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      height: 56px;
+      display: flex; align-items: center;
+      padding: 0 24px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-weight: 800; font-size: 20px; letter-spacing: -0.8px; color: var(--text); }
+    .nav-logo span { background: var(--ig-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-pills { display: flex; gap: 4px; }
+    .nav-pill {
+      font-size: 13.5px; font-weight: 600; color: var(--secondary);
+      padding: 6px 14px; border-radius: 20px; text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-pill:hover { background: var(--bg); color: var(--text); }
+    .nav-pill.active { background: var(--blue-light); color: var(--blue); }
+    .nav-cta {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--text); color: white;
+      font-size: 13px; font-weight: 700; padding: 7px 16px;
+      border-radius: 20px; text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* PAGE */
+    .page { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* HERO */
+    .hero-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      padding: 32px 32px 28px;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 28px;
+      animation: rise 0.5s ease both;
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--ig-grad);
+    }
+    .avatar-wrap {
+      flex-shrink: 0; width: 88px; height: 88px;
+      border-radius: 50%; padding: 3px;
+      background: var(--ig-grad);
+    }
+    .avatar-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: #fff8f0; border: 3px solid white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+    }
+    .hero-name { font-size: 26px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 2px; }
+    .hero-sub { font-size: 13.5px; color: var(--secondary); font-weight: 500; margin-bottom: 12px; }
+    .hero-bio { font-size: 15px; line-height: 1.6; max-width: 560px; }
+    .hero-bio strong { color: var(--blue); font-weight: 700; }
+    .hero-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; font-weight: 700;
+      padding: 9px 20px; border-radius: 10px;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-blue { background: var(--blue); color: white; }
+    .btn-ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+
+    /* GRID */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .col-3  { grid-column: span 3; }
+    .col-4  { grid-column: span 4; }
+    .col-5  { grid-column: span 5; }
+    .col-6  { grid-column: span 6; }
+    .col-7  { grid-column: span 7; }
+    .col-8  { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    /* BASE CARD */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 24px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      animation: rise 0.45s ease both;
+    }
+    .card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--tertiary);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    /* VR CARD */
+    .vr-card {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 60%, #24243e 100%);
+      color: white; border: none;
+      position: relative; overflow: hidden;
+    }
+    .vr-card::after {
+      content: '🥽';
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      font-size: 64px; opacity: 0.12;
+    }
+    .vr-card .card-label { color: rgba(255,255,255,0.4); }
+    .vr-username { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .vr-sub { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .vr-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 12px; border-radius: 20px;
+      font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8);
+    }
+
+    /* TIKTOK CARD */
+    .tiktok-handle { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .tiktok-desc { font-size: 13.5px; color: var(--secondary); line-height: 1.5; }
+    .tiktok-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 16px;
+      font-size: 13.5px; font-weight: 700;
+      color: white; background: var(--text);
+      padding: 9px 16px; border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .tiktok-link:hover { opacity: 0.82; transform: translateY(-1px); }
+
+    /* GAME CARDS */
+    .game-thumb {
+      border-radius: 12px; overflow: hidden;
+      margin-bottom: 14px; height: 100px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 52px;
+    }
+    .gt-onpoint { background: linear-gradient(135deg, #1a0533, #6a0dad, #a855f7); }
+    .gt-cosmo   { background: linear-gradient(135deg, #0d1117, #0c3547, #0ea5e9); }
+    .game-name { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px;
+    }
+    .badge-green  { background: var(--green-light); color: var(--green); }
+    .badge-yellow { background: var(--yellow-light); color: #b45309; }
+    .game-desc { font-size: 13px; color: var(--secondary); margin-top: 8px; line-height: 1.4; }
+
+    /* ABOUT LIST */
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .about-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    .aicon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .aicon-blue   { background: var(--blue-light); }
+    .aicon-green  { background: var(--green-light); }
+    .aicon-yellow { background: var(--yellow-light); }
+    .aicon-pink   { background: linear-gradient(135deg, #ffe0d0, #ffd0e8); }
+
+    /* COMING SOON */
+    .coming-card {
+      background: linear-gradient(135deg, #eef4ff 0%, #f5eeff 100%);
+      border-color: rgba(8,102,255,0.12);
+      text-align: center; padding: 32px 24px;
+    }
+    .coming-icon { font-size: 40px; margin-bottom: 12px; }
+    .coming-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .coming-desc { font-size: 14px; color: var(--secondary); line-height: 1.5; max-width: 280px; margin: 0 auto; }
+    .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .tag {
+      font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 20px;
+      background: white; color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+    .tag-blue { background: var(--blue); color: white; border-color: var(--blue); }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .stat-cell {
+      flex: 1; padding: 16px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .stat-lbl { font-size: 11px; color: var(--tertiary); font-weight: 600; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* FOOTER */
+    .footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--tertiary); }
+    .footer a { color: var(--tertiary); text-decoration: none; }
+    .footer a:hover { color: var(--blue); }
+
+    /* ANIMATION */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .grid > *:nth-child(1) { animation-delay: 0.05s; }
+    .grid > *:nth-child(2) { animation-delay: 0.10s; }
+    .grid > *:nth-child(3) { animation-delay: 0.14s; }
+    .grid > *:nth-child(4) { animation-delay: 0.18s; }
+    .grid > *:nth-child(5) { animation-delay: 0.22s; }
+    .grid > *:nth-child(6) { animation-delay: 0.26s; }
+    .grid > *:nth-child(7) { animation-delay: 0.30s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .col-3, .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12; }
+      .hero-card { flex-direction: column; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .nav-pills { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-card { padding: 24px 20px 20px; }
+      .page { padding: 16px 12px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">declan<span>.rose</span></div>
+    <div class="nav-pills">
+      <a class="nav-pill active" href="#">Home</a>
+      <a class="nav-pill" href="#games">Games</a>
+      <a class="nav-pill" href="https://www.tiktok.com/@declanrose31" target="_blank">TikTok</a>
+    </div>
+    <a class="nav-cta" href="https://www.tiktok.com/@declanrose31" target="_blank">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
+      Follow
+    </a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="avatar-wrap">
+      <div class="avatar-inner">🥽</div>
+    </div>
+    <div>
+      <div class="hero-name">Declan Rose</div>
+      <div class="hero-sub">15 years old · VR Creator · Early Access Tester</div>
+      <div class="hero-bio">
+        Hey! I'm Declan — a <strong>VR enthusiast</strong> and content creator in the making.
+        I'm an early access tester for <strong>On Point</strong> and <strong>Cosmo</strong>.
+        Once they launch publicly, I'll be posting gameplay, clips and commentary on TikTok. Stay tuned 🚀
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-blue" href="https://www.tiktok.com/@declanrose31" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
+          Follow on TikTok
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="grid">
+
+    <!-- VR ID — 5 col -->
+    <div class="col-5">
+      <div class="card vr-card">
+        <div class="card-label">
+          <div class="dot" style="background:#a78bfa"></div>
+          VR Identity
+        </div>
+        <div class="vr-username">ShadowyOtter9985</div>
+        <div class="vr-sub">My username across VR platforms</div>
+        <div class="vr-badge">🥽 Active VR Player</div>
+      </div>
+    </div>
+
+    <!-- TIKTOK — 4 col -->
+    <div class="col-4">
+      <div class="card">
+        <div class="card-label">
+          <div class="dot" style="background:#000"></div>
+          TikTok
+        </div>
+        <div class="tiktok-handle">@declanrose31</div>
+        <div class="tiktok-desc">VR gameplay, clips & commentary — content starts when On Point & Cosmo go public.</div>
+        <a class="tiktok-link" href="https://www.tiktok.com/@declanrose31" target="_blank">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.03-.08z"/></svg>
+          Open TikTok
+        </a>
+      </div>
+    </div>
+
+    <!-- ABOUT — 3 col -->
+    <div class="col-3">
+      <div class="card">
+        <div class="card-label">
+          <div class="dot" style="background:var(--blue)"></div>
+          About
+        </div>
+        <ul class="about-list">
+          <li class="about-item">
+            <div class="aicon aicon-blue">🎂</div>
+            <span><strong>15</strong> years old</span>
+          </li>
+          <li class="about-item">
+            <div class="aicon aicon-green">🎮</div>
+            <span>VR gamer</span>
+          </li>
+          <li class="about-item">
+            <div class="aicon aicon-yellow">📱</div>
+            <span>TikTok creator</span>
+          </li>
+          <li class="about-item">
+            <div class="aicon aicon-pink">⚡</div>
+            <span>EA tester</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ON POINT — 4 col -->
+    <div class="col-4" id="games">
+      <div class="card">
+        <div class="card-label">
+          <div class="dot" style="background:#a855f7"></div>
+          Game Watch
+        </div>
+        <div class="game-thumb gt-onpoint">🎯</div>
+        <div class="game-name">On Point</div>
+        <span class="badge badge-green">✓ Early Access Tester</span>
+        <div class="game-desc">Precision VR gameplay. EA access secured — content drops on public launch day.</div>
+      </div>
+    </div>
+
+    <!-- COSMO — 4 col -->
+    <div class="col-4">
+      <div class="card">
+        <div class="card-label">
+          <div class="dot" style="background:#0ea5e9"></div>
+          Game Watch
+        </div>
+        <div class="game-thumb gt-cosmo">🌌</div>
+        <div class="game-name">Cosmo</div>
+        <span class="badge badge-green">✓ Early Access Tester</span>
+        <div class="game-desc">Explore the cosmos in VR. First clips drop the moment it goes public.</div>
+      </div>
+    </div>
+
+    <!-- COMING SOON — 4 col -->
+    <div class="col-4">
+      <div class="card coming-card">
+        <div class="coming-icon">🎬</div>
+        <div class="coming-title">Content Coming Soon</div>
+        <div class="coming-desc">I'll start posting as soon as On Point and Cosmo are available to the public.</div>
+        <div class="tags">
+          <span class="tag tag-blue">VR Gameplay</span>
+          <span class="tag">Clips</span>
+          <span class="tag">Commentary</span>
+          <span class="tag">Reviews</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS BAR — 12 col -->
+    <div class="col-12">
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div class="stats-bar">
+          <div class="stat-cell">
+            <div class="stat-num">2</div>
+            <div class="stat-lbl">Games (EA)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">🔜</div>
+            <div class="stat-lbl">Posts</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">15</div>
+            <div class="stat-lbl">Age</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">∞</div>
+            <div class="stat-lbl">VR Hours</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">🥽</div>
+            <div class="stat-lbl">Headset On</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>
+      <strong>Declan Rose</strong> ·
+      <a href="https://www.tiktok.com/@declanrose31" target="_blank">@declanrose31</a>
+    </p>
+    <p style="margin-top:6px">ShadowyOtter9985 in VR · EA Tester: On Point & Cosmo · Content coming soon 🚀</p>
+  </div>
+
+</div>
+</body>
+</html>
